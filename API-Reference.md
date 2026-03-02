@@ -1,0 +1,136 @@
+# API Reference
+
+Base path: `/api`
+Live stream: `/ws/live`
+
+## Current and History
+
+- `GET /api/current`
+Latest sensor reading + derived values.
+
+- `GET /api/history?sensor=<id>&start=<iso>&end=<iso>&resolution=<raw|5m|hourly|daily>`
+Time-series sensor data.
+
+- `GET /api/export?...`
+CSV export for a selected range/resolution.
+
+## Forecast and Astronomy
+
+- `GET /api/forecast`
+- `GET /api/astronomy`
+
+## Station / Setup / Config
+
+- `GET /api/station`
+- `POST /api/station/sync-time`
+
+- `GET /api/setup/status`
+- `GET /api/setup/serial-ports`
+- `POST /api/setup/probe`
+- `POST /api/setup/auto-detect`
+- `POST /api/setup/complete`
+- `POST /api/setup/reconnect`
+
+- `GET /api/config`
+- `PUT /api/config`
+
+## Hardware Control
+
+These endpoints are capability-gated — availability depends on the connected station's driver. Not all hardware supports all operations.
+
+- `GET /api/weatherlink/config`
+- `POST /api/weatherlink/config`
+- `POST /api/weatherlink/clear-rain-daily`
+- `POST /api/weatherlink/clear-rain-yearly`
+- `POST /api/weatherlink/force-archive`
+
+## Output Formats
+
+- `GET /api/metar` — METAR-formatted string from current conditions (requires `metar_enabled`)
+- `GET /api/aprs` — APRS-formatted weather packet string (requires CWOP configuration)
+
+## Backgrounds
+
+Custom weather background image management:
+
+- `GET /api/backgrounds` — list which scenes have custom images
+- `POST /api/backgrounds/{scene}` — upload image for a scene (max 5 MB; jpg/png/webp)
+- `DELETE /api/backgrounds/{scene}` — remove custom image for a scene
+
+Valid scenes: `clear-day`, `clear-night`, `dawn`, `dusk`, `rain`, `rain-night`, `storm`, `snow`.
+
+## Nowcast
+
+Available in all modes:
+- `GET /api/nowcast`
+- `POST /api/nowcast/generate`
+- `GET /api/nowcast/status`
+- `GET /api/nowcast/presets`
+- `GET /api/nowcast/alerts`
+
+Additional endpoints (local mode with full package only):
+- `GET /api/nowcast/history`
+- `GET /api/nowcast/knowledge`
+- `PUT /api/nowcast/knowledge/{id}`
+- `GET /api/nowcast/verifications`
+- `GET /api/nowcast/radar`
+- `GET /api/nowcast/radar/{id}`
+
+## Spray Advisor
+
+- `GET /api/spray/products`
+- `POST /api/spray/products`
+- `PUT /api/spray/products/{id}`
+- `DELETE /api/spray/products/{id}`
+- `POST /api/spray/products/reset-presets`
+
+- `GET /api/spray/schedules`
+- `POST /api/spray/schedules`
+- `DELETE /api/spray/schedules/{id}`
+- `PUT /api/spray/schedules/{id}/status`
+- `POST /api/spray/schedules/{id}/evaluate`
+- `POST /api/spray/schedules/{id}/outcome`
+
+- `POST /api/spray/evaluate`
+- `GET /api/spray/conditions`
+- `GET /api/spray/outcomes`
+- `GET /api/spray/products/{id}/outcomes`
+- `GET /api/spray/products/{id}/stats`
+
+## Backup
+
+- `POST /api/backup` — trigger a backup, returns manifest
+- `GET /api/backup/list` — list existing backups
+- `GET /api/backup/download/{name}` — download a backup archive
+- `POST /api/backup/restore` — upload and restore a backup (requires `confirm=RESTORE`)
+- `DELETE /api/backup/{name}` — delete a backup
+
+## Usage and DB Admin
+
+- `GET /api/usage/local`
+- `GET /api/usage/status`
+- `GET /api/usage/anthropic`
+- `GET /api/usage/anthropic/cost`
+
+- `GET /api/db-admin/stats`
+- `GET /api/db-admin/export/backup`
+- `GET /api/db-admin/export/json/{table}`
+- `DELETE /api/db-admin/purge/{table}`
+- `DELETE /api/db-admin/purge-all`
+- `POST /api/db-admin/compact`
+
+## Logs
+
+- `GET /api/logs?level=WARNING&limit=100` — recent log entries from the in-memory ring buffer (WARNING+ by default)
+
+## WebSocket (`/ws/live`)
+
+Behavior:
+- Server sends initial `connection_status` message.
+- Server relays IPC messages from logger daemon to connected clients.
+- Client may send `{ "type": "ping" }`; server replies `{ "type": "pong" }`.
+
+Common event types observed:
+- `connection_status`
+- `sensor_update`
+- alert events (for threshold notifications)

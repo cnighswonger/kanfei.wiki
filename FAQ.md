@@ -1,0 +1,67 @@
+# FAQ
+
+## What hardware is supported?
+
+Kanfei supports personal weather stations from Davis Instruments, Ecowitt/Fine Offset, WeatherFlow (Tempest), and Ambient Weather. Davis legacy serial stations are the first fully stable driver; other platforms are in testing. See [Supported Hardware](Supported-Hardware) for the full list with model details and PR links.
+
+## Can Kanfei run without connected hardware?
+
+Yes. The web app can run in degraded mode. UI and most navigation still work, but live station readings and hardware actions will be unavailable until the logger connects.
+
+## Where is configuration stored?
+
+Runtime configuration is primarily stored in SQLite `station_config` (key/value). Defaults are sourced from `.env` and merged with DB values.
+
+## Where is weather data stored?
+
+Sensor readings are stored in SQLite (`sensor_readings` and related tables).
+
+## How do I know if the station is connected?
+
+Check:
+- Settings UI station status
+- `GET /api/station`
+
+If `connected` is false, investigate connection parameters, hardware power, and logger daemon health. See [Hardware and Connection Troubleshooting](Serial-and-Hardware-Troubleshooting).
+
+## Why is my dashboard not updating live?
+
+Common causes:
+- logger daemon not connected
+- WebSocket proxy misconfiguration
+- stale connection (serial timeout or network drop)
+
+Validate `/ws/live` connectivity and `/api/station` state.
+
+## How do I trigger setup again?
+
+The setup flow is gated by `setup_complete`. You can update config via Settings/API and reconnect station via setup endpoints.
+
+## Is AI nowcast required?
+
+No. It is optional and feature-flag/config controlled.
+
+## Why did nowcast stop running?
+
+Check:
+- `nowcast_enabled`
+- API key validity
+- budget auto-pause state (`usage_budget_paused`)
+- location configuration
+
+## Does Kanfei upload my data to third parties by default?
+
+Upload integrations are configurable features. Verify `wu_enabled` and `cwop_enabled` settings to confirm behavior.
+
+## How do I back up Kanfei?
+
+Back up:
+- SQLite DB file
+- `.env`
+- custom assets/background uploads
+
+Always take a backup before compact/purge operations or upgrades.
+
+## Is there built-in authentication?
+
+Current implementation is oriented to trusted/self-hosted networks. If exposed externally, add authentication and TLS at the reverse proxy/network layer.
