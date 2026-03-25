@@ -59,16 +59,7 @@ Both must pass before submitting changes.
 
 ### Adding a New Hardware Driver
 
-New drivers should:
-
-1. Create a class that inherits from `StationDriver` (`backend/app/protocol/base.py`)
-2. Implement all abstract methods (`connect`, `disconnect`, `poll`, `detect_hardware`) and properties (`connected`, `station_name`, `capabilities`)
-3. Return `SensorSnapshot` from `poll()` with all values in standard units
-4. Declare supported capabilities via the `capabilities` property
-5. Add a case to `_create_driver()` in `logger_main.py`
-6. Follow the test plan in `docs/HARDWARE_TEST_PLAN.md`
-
-See `docs/DRIVER_ROADMAP.md` for protocol details and the template for documenting new manufacturers.
+See [Driver Development](Driver-Development) for the full guide covering the `StationDriver` interface, `SensorSnapshot` field reference, driver registration, and test fixture workflow.
 
 ## Branching / Git Workflow
 

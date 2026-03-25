@@ -39,6 +39,7 @@ It combines a logger daemon, a FastAPI web app, and a React dashboard with live 
 - [Known Limitations and Roadmap](Known-Limitations-and-Roadmap)
 - [FAQ](FAQ)
 - [Glossary](Glossary)
+- [Driver Development](Driver-Development)
 - [Development and Contributing](Development-and-Contributing)
 
 ## High-Level Architecture

@@ -26,7 +26,7 @@ Kanfei uses a two-process backend architecture with a shared SQLite database.
 
 ## Driver Architecture
 
-All hardware drivers implement the `StationDriver` abstract base class (`backend/app/protocol/base.py`). Each driver's `poll()` method returns a `SensorSnapshot` — a canonical data class with all values in standard units (°F, mph, inHg, etc.). The driver is responsible for converting from native hardware formats.
+All hardware drivers implement the `StationDriver` abstract base class (`backend/app/protocol/base.py`). Each driver's `poll()` method returns a `SensorSnapshot` — a canonical data class with all values in SI units (°C, m/s, hPa, etc.). The driver is responsible for converting from native hardware formats to SI before returning.
 
 ### Driver Factory
 
