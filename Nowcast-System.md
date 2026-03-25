@@ -8,7 +8,7 @@ Kanfei supports two nowcast modes, controlled by the `nowcast_mode` config key:
 
 ### Local Mode (`nowcast_mode: "local"`)
 
-Runs the nowcast engine on your Kanfei host. Requires the `kanfei-nowcast` add-on package and a Claude API key.
+Runs the nowcast engine on your Kanfei host. Requires the `kanfei-nowcast` add-on package.
 
 - Full data collection (radar, NWS alerts, nearby stations)
 - Knowledge base with verification and self-improvement
@@ -85,7 +85,6 @@ Main nowcast controls in `station_config`:
 - `nowcast_mode` (`local`/`remote`)
 - `nowcast_remote_url`
 - `nowcast_remote_api_key` (API key for remote service authentication)
-- `nowcast_api_key` (Claude API key, local mode)
 - `nowcast_model`
 - `nowcast_interval`
 - `nowcast_horizon`

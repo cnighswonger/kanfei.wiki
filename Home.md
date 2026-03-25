@@ -25,7 +25,6 @@ It combines a logger daemon, a FastAPI web app, and a React dashboard with live 
 - [Architecture](Architecture)
 - [Configuration Reference](Configuration-Reference)
 - [Feature Flags and Settings Tabs](Feature-Flags-and-Settings-Tabs)
-- [Claude API Key Setup](Claude-API-Key-Setup)
 - [API Reference](API-Reference)
 - [API Examples](API-Examples)
 - [Nowcast System](Nowcast-System)

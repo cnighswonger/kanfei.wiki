@@ -76,7 +76,6 @@ Core:
 - `nowcast_mode` (`local` or `remote` — see [Nowcast System](Nowcast-System))
 - `nowcast_remote_url` (URL of remote nowcast service, used when mode is `remote`)
 - `nowcast_remote_api_key` (API key for remote nowcast service authentication)
-- `nowcast_api_key` (Claude API key, local mode)
 - `nowcast_model` (default `claude-haiku-4-5-20251001`)
 - `nowcast_interval`
 - `nowcast_horizon`
