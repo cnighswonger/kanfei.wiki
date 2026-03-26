@@ -33,6 +33,31 @@ python station.py dev
 python station.py test
 ```
 
+## Service Management
+
+### Linux (systemd)
+
+```bash
+sudo systemctl status kanfei-logger kanfei-web
+sudo systemctl restart kanfei-logger kanfei-web
+sudo journalctl -u kanfei-logger -f       # tail logger logs
+```
+
+### Windows
+
+```powershell
+python station.py service-status           # quick status check
+
+net stop KanfeiWeb && net stop KanfeiLogger
+net start KanfeiLogger && net start KanfeiWeb
+
+sc query KanfeiLogger                      # detailed Windows service state
+sc query KanfeiWeb
+services.msc                               # GUI
+```
+
+Service logs on Windows are in `<repo>/logs/` (auto-rotated, 10 MB x 5 files).
+
 ## Routine Maintenance
 
 ### Backups

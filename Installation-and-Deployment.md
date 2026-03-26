@@ -64,7 +64,81 @@ sudo systemctl status kanfei-logger kanfei-web
 sudo systemctl restart kanfei-logger kanfei-web
 ```
 
-## Option C: Container-Oriented Setup
+## Option C: Windows Service (Windows 10+)
+
+### 1. Prepare app
+
+```powershell
+git clone https://github.com/cnighswonger/kanfei.git
+cd kanfei
+python station.py setup
+```
+
+### 2. Configure environment
+
+Edit `.env`:
+
+- `KANFEI_SERIAL_PORT` — use Windows COM port name (e.g. `COM3`; check Device Manager > Ports)
+- `KANFEI_BAUD_RATE` (serial stations only)
+- `KANFEI_LATITUDE`
+- `KANFEI_LONGITUDE`
+- `KANFEI_ELEVATION_FT`
+
+Network stations (Ecowitt, Tempest, WeatherLink Live, Ambient) are configured through the setup wizard or Settings UI.
+
+### 3. Install services
+
+Run from an **Administrator** PowerShell or Command Prompt:
+
+```powershell
+python station.py install-service
+```
+
+This installs two Windows services via [WinSW](https://github.com/winsw/winsw):
+
+| Service ID | Display Name | Role |
+|------------|-------------|------|
+| `KanfeiLogger` | Kanfei Weather Logger | Owns station connection, polls sensors, writes to SQLite, exposes IPC |
+| `KanfeiWeb` | Kanfei Weather Web | FastAPI dashboard on port 8000 (depends on KanfeiLogger) |
+
+The installer downloads WinSW automatically (no Python dependencies required), generates service XML configs under `tools/winsw/`, and creates a `logs/` directory for service output.
+
+Both services are registered with **auto-start** (launch on boot) and **auto-restart** on crash (escalating delay: 5s, 10s, 30s).
+
+### 4. Start services
+
+```powershell
+net start KanfeiLogger
+net start KanfeiWeb
+```
+
+Or reboot — the services start automatically.
+
+### 5. Manage services
+
+```powershell
+# Query status
+python station.py service-status
+
+# Windows native tools
+sc query KanfeiLogger
+sc query KanfeiWeb
+services.msc                          # GUI
+```
+
+### 6. Uninstall services
+
+```powershell
+python station.py uninstall-service
+```
+
+Stops both services and removes them from the Windows service registry.
+
+### Service logs
+
+Logs are written to `<repo>/logs/` with automatic rotation (10 MB per file, 5 files retained).
+
+## Option D: Container-Oriented Setup
 
 The repo includes a `docker-compose.yml` and `Dockerfile`.
 Use this if your environment standardizes on container deployment. For serial stations, configure serial device pass-through appropriately. Network stations require no special container configuration beyond network access.
@@ -72,7 +146,7 @@ Use this if your environment standardizes on container deployment. For serial st
 ## Operational Notes
 
 - Logger daemon must retain exclusive ownership of the station connection; avoid multiple processes touching the same serial device or polling the same network station.
-- For serial stations, ensure the runtime user has access to the serial device (commonly `dialout` group on Debian/Ubuntu).
+- For serial stations on Linux, ensure the runtime user has access to the serial device (commonly `dialout` group on Debian/Ubuntu). On Windows, the COM port is accessed by the service account (LocalSystem by default).
 - SQLite file location is controlled by config (`db_path`), and should be included in backups.
 - Prefer graceful restarts after major config/network changes.
 

@@ -60,15 +60,27 @@ Kanfei can still start in degraded mode:
 - live sensor values will be empty/placeholder
 - station-dependent actions may fail until hardware is connected
 
+## Platform Notes
+
+Kanfei runs on Linux, macOS, and Windows 10+. A few things vary by platform:
+
+- **Serial port names** — Linux: `/dev/ttyUSB0`, macOS: `/dev/tty.usbserial-XXXX`, Windows: `COM3` (check Device Manager > Ports)
+- **Production service** — Linux: systemd (`kanfei.service`), Windows: `python station.py install-service` (uses WinSW)
+- **Windows restore paths** — in Git Bash, use forward slashes or quote paths: `python station.py restore --input "C:/Users/you/backups/kanfei-backup.tar.gz"`
+
+See [Installation and Deployment](Installation-and-Deployment) for full service setup on each platform.
+
 ## Useful Commands
 
 ```bash
-python station.py dev      # backend + frontend dev server
-python station.py test     # backend tests
-python station.py status   # environment readiness
-python station.py clean    # remove build artifacts/venv/node_modules
-python station.py backup   # create a backup archive
-python station.py restore  # restore from a backup archive
+python station.py dev              # backend + frontend dev server
+python station.py test             # backend tests
+python station.py status           # environment readiness
+python station.py clean            # remove build artifacts/venv/node_modules
+python station.py backup           # create a backup archive
+python station.py restore          # restore from a backup archive
+python station.py install-service  # install as Windows service (Windows only)
+python station.py service-status   # check Windows service state (Windows only)
 ```
 
 ## Related Pages
