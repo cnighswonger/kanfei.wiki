@@ -64,7 +64,7 @@ You can configure multiple chat IDs (comma-separated) to have the bot respond in
 ### 3. Configure in Kanfei
 
 1. Open Kanfei in your browser.
-2. Go to **Settings > Services**.
+2. Go to **Settings > Bots**.
 3. Find the **Telegram Bot** card.
 4. Enter your **Bot Token** and **Chat ID(s)**.
 5. Enable the bot toggle.
@@ -115,7 +115,7 @@ Event sources:
 
 ### Bot doesn't respond to commands
 
-- Verify the bot is enabled in Settings > Services
+- Verify the bot is enabled in Settings > Bots
 - Check that your chat ID is correct and listed in the config
 - Confirm the Kanfei host has internet access
 - Check `bot_telegram_last_error` in the Settings card for errors

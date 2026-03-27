@@ -35,8 +35,7 @@ The Settings page is a broad operational surface including:
 - nowcast configuration
 - spray-related toggles
 - upload integrations (WU/CWOP)
-- Telegram bot configuration (token, chat ID, commands, notifications, test message)
-- Discord bot configuration (token, guild ID, channel ID, commands, notifications, test message)
+- messaging bots (Telegram, Discord) — in dedicated **Bots** tab
 - usage/cost monitoring
 - DB admin operations
 

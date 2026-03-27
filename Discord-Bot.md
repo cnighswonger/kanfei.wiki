@@ -67,7 +67,7 @@ You can configure multiple channel IDs (comma-separated) for notifications.
 ### 4. Configure in Kanfei
 
 1. Open Kanfei in your browser.
-2. Go to **Settings > Integrations**.
+2. Go to **Settings > Bots**.
 3. Find the **Discord Bot** card.
 4. Enter your **Bot Token**, **Guild ID**, and **Channel ID(s)**.
 5. Enable the bot toggle.
@@ -132,7 +132,7 @@ The Discord and Telegram bots share common infrastructure extracted into `bot_ma
 
 ### Bot doesn't respond to commands
 
-- Verify the bot is enabled in Settings > Integrations
+- Verify the bot is enabled in Settings > Bots
 - Check that the bot has Send Messages and Use Slash Commands permissions in the channel
 - Confirm the Kanfei host has internet access
 - Check `bot_discord_last_error` in the Settings card for errors
