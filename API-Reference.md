@@ -101,6 +101,10 @@ Additional endpoints (local mode with full package only):
 
 - `POST /api/telegram/test` — send a test message using saved token and chat ID; returns success/error (token sanitized from errors)
 
+## Discord Bot
+
+- `POST /api/discord/test` — send a test message to a channel; accepts `token` and `channel_id` in request body; returns success/error (token sanitized from errors)
+
 ## Backup
 
 - `POST /api/backup` — trigger a backup, returns manifest

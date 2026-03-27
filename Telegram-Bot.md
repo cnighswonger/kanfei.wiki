@@ -2,7 +2,7 @@
 
 Kanfei includes a Telegram bot integration that lets you query station data and receive weather notifications directly in Telegram. The bot runs as a background service inside Kanfei — no external server or webhook infrastructure required.
 
-This is the first messaging platform in a planned series (see [#64](https://github.com/cnighswonger/kanfei/issues/64) for Discord and Slack roadmap).
+See also: [Discord Bot](Discord-Bot) for the Discord integration, and [#64](https://github.com/cnighswonger/kanfei/issues/64) for the broader messaging roadmap.
 
 ## What It Does
 

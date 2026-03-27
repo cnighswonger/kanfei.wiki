@@ -110,6 +110,18 @@ Data sources:
 
 See [Telegram Bot](Telegram-Bot) for setup guide.
 
+## Discord Bot
+
+- `bot_discord_enabled` (bool) — master enable/disable
+- `bot_discord_token` (string) — bot token from Discord Developer Portal
+- `bot_discord_guild_id` (string) — target server ID for slash command registration
+- `bot_discord_channel_id` (string) — comma-separated channel IDs for notifications
+- `bot_discord_commands` (string, default `"current,status,help"`) — comma-separated enabled commands
+- `bot_discord_notifications` (string, default `"nowcast,alerts"`) — comma-separated notification types
+- `bot_discord_last_error` (string, read-only) — last error message, auto-populated
+
+See [Discord Bot](Discord-Bot) for setup guide.
+
 ## Rain Tracking
 
 - `rain_yesterday` (float — automatically updated at midnight reset)
