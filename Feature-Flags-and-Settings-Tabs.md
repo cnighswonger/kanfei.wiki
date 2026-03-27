@@ -35,6 +35,7 @@ The Settings page is a broad operational surface including:
 - nowcast configuration
 - spray-related toggles
 - upload integrations (WU/CWOP)
+- Telegram bot configuration (token, chat ID, commands, notifications, test message)
 - usage/cost monitoring
 - DB admin operations
 
@@ -65,6 +66,12 @@ The Settings page is a broad operational surface including:
 
 - WU: `wu_enabled`, `wu_station_id`, `wu_station_key`, `wu_upload_interval`
 - CWOP: `cwop_enabled`, `cwop_callsign`, `cwop_upload_interval`
+
+### Telegram Bot
+
+- `bot_telegram_enabled`, `bot_telegram_token`, `bot_telegram_chat_id`
+- `bot_telegram_commands`, `bot_telegram_notifications`
+- See [Telegram Bot](Telegram-Bot) for setup details
 
 ### Nowcast/Spray
 

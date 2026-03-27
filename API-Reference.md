@@ -97,6 +97,10 @@ Additional endpoints (local mode with full package only):
 - `GET /api/spray/products/{id}/outcomes`
 - `GET /api/spray/products/{id}/stats`
 
+## Telegram Bot
+
+- `POST /api/telegram/test` — send a test message using saved token and chat ID; returns success/error (token sanitized from errors)
+
 ## Backup
 
 - `POST /api/backup` — trigger a backup, returns manifest

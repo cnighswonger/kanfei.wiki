@@ -99,6 +99,17 @@ Data sources:
 - `spray_enabled`
 - `spray_ai_enabled`
 
+## Telegram Bot
+
+- `bot_telegram_enabled` (bool) — master enable/disable
+- `bot_telegram_token` (string) — bot API token from @BotFather
+- `bot_telegram_chat_id` (string) — comma-separated chat IDs to respond to
+- `bot_telegram_commands` (string, default `"current,status,help"`) — comma-separated enabled commands
+- `bot_telegram_notifications` (string, default `"nowcast,alerts"`) — comma-separated notification types
+- `bot_telegram_last_error` (string, read-only) — last error message, auto-populated
+
+See [Telegram Bot](Telegram-Bot) for setup guide.
+
 ## Rain Tracking
 
 - `rain_yesterday` (float — automatically updated at midnight reset)

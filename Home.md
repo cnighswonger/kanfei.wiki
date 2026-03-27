@@ -29,6 +29,7 @@ It combines a logger daemon, a FastAPI web app, and a React dashboard with live 
 - [API Examples](API-Examples)
 - [Nowcast System](Nowcast-System)
 - [Spray Advisor](Spray-Advisor)
+- [Telegram Bot](Telegram-Bot)
 - [Operations Runbook](Operations-Runbook)
 - [Security and Networking](Security-and-Networking)
 - [Troubleshooting](Troubleshooting)
