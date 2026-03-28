@@ -166,13 +166,13 @@ Project info, software stack, credits, and sponsorship.
 
 Commands and notifications as seen in the Telegram client.
 
-![Telegram — /current command responses](images/telegram-current.jpeg)
+### Mobile client
 
-<!-- ![Telegram — alert notification](images/telegram-alert.png) -->
-*Screenshot needed: `images/telegram-alert.png`*
+![Telegram — /current on mobile](images/telegram-current.jpeg)
 
-<!-- ![Telegram — nowcast notification](images/telegram-nowcast.png) -->
-*Screenshot needed: `images/telegram-nowcast.png`*
+### Desktop client
+
+![Telegram — /current on desktop](images/telegram-desktop.png)
 
 ---
 
@@ -180,14 +180,7 @@ Commands and notifications as seen in the Telegram client.
 
 Slash commands and notifications as seen in the Discord client.
 
-<!-- ![Discord — /current command](images/discord-current.png) -->
-*Screenshot needed: `images/discord-current.png`*
-
-<!-- ![Discord — alert notification](images/discord-alert.png) -->
-*Screenshot needed: `images/discord-alert.png`*
-
-<!-- ![Discord — nowcast notification](images/discord-nowcast.png) -->
-*Screenshot needed: `images/discord-nowcast.png`*
+![Discord — /current command in channel](images/discord-current.png)
 
 ---
 
@@ -195,8 +188,7 @@ Slash commands and notifications as seen in the Discord client.
 
 Session authentication login page.
 
-<!-- ![Login page](images/login.png) -->
-*Screenshot needed: `images/login.png`*
+![Login page](images/login.png)
 
 ---
 
