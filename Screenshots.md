@@ -10,12 +10,15 @@ Screenshots are organized by area. Each image is captioned with a brief descript
 
 ## Dashboard
 
-The main dashboard features SVG gauges on a drag-and-resize 12-column grid.
+The main dashboard features SVG gauges on a drag-and-resize 12-column grid with weather-driven background imagery.
 
-### Dark Theme
+![Dashboard — dark theme with weather background](images/dashboard-dark.png)
 
-<!-- ![Dashboard — dark theme](images/dashboard-dark.png) -->
-*Screenshot needed: `images/dashboard-dark.png`*
+### Sparkline Trends
+
+Tiles can expand to show sparkline trend charts for recent readings.
+
+![Dashboard — sparkline trends](images/dashboard-sparklines.png)
 
 ### Light Theme
 
@@ -28,13 +31,6 @@ The brass-and-cream analog aesthetic.
 
 <!-- ![Dashboard — classic theme](images/dashboard-classic.png) -->
 *Screenshot needed: `images/dashboard-classic.png`*
-
-### Weather Backgrounds
-
-Condition-driven gradient backgrounds with optional custom image uploads.
-
-<!-- ![Dashboard — weather background](images/dashboard-weather-bg.png) -->
-*Screenshot needed: `images/dashboard-weather-bg.png`*
 
 ### Mobile Layout
 
@@ -49,8 +45,7 @@ Responsive layout on phone-width screens.
 
 Highcharts time-series with selectable sensor, date range, and resolution.
 
-<!-- ![History chart](images/history-chart.png) -->
-*Screenshot needed: `images/history-chart.png`*
+![History chart](images/history-chart.png)
 
 ---
 
@@ -58,8 +53,7 @@ Highcharts time-series with selectable sensor, date range, and resolution.
 
 Zambretti barometric algorithm blended with NWS API data.
 
-<!-- ![Forecast page](images/forecast.png) -->
-*Screenshot needed: `images/forecast.png`*
+![Forecast page](images/forecast.png)
 
 ---
 
@@ -67,8 +61,7 @@ Zambretti barometric algorithm blended with NWS API data.
 
 Sunrise/sunset arc, twilight bands, and moon phase with illumination.
 
-<!-- ![Astronomy page](images/astronomy.png) -->
-*Screenshot needed: `images/astronomy.png`*
+![Astronomy page](images/astronomy.png)
 
 ---
 
@@ -115,32 +108,59 @@ First-run wizard for hardware detection, location, and preferences.
 
 ### Station
 
-<!-- ![Settings — station](images/settings-station.png) -->
-*Screenshot needed: `images/settings-station.png`*
+Station connection, hardware config, and WeatherLink calibration.
+
+![Settings — station](images/settings-station.png)
 
 ### Display
 
-<!-- ![Settings — display](images/settings-display.png) -->
-*Screenshot needed: `images/settings-display.png`*
+Units, theme, timezone, and weather background settings.
 
-### Alerts
+![Settings — display](images/settings-display.png)
 
-<!-- ![Settings — alerts](images/settings-alerts.png) -->
-*Screenshot needed: `images/settings-alerts.png`*
+### Services
+
+Weather Underground and CWOP/APRS upload integrations.
+
+![Settings — services](images/settings-services.png)
 
 ### Bots
 
 Telegram and Discord bot configuration.
 
-<!-- ![Settings — bots](images/settings-bots.png) -->
-*Screenshot needed: `images/settings-bots.png`*
+![Settings — bots](images/settings-bots.png)
 
-### Services
+### Alerts
 
-Weather Underground, CWOP, and other upload integrations.
+Custom alert threshold configuration.
 
-<!-- ![Settings — services](images/settings-services.png) -->
-*Screenshot needed: `images/settings-services.png`*
+![Settings — alerts](images/settings-alerts.png)
+
+### Database
+
+Database overview, table stats, and sensor reading compaction.
+
+![Settings — database](images/settings-database.png)
+
+### Backup
+
+Automatic backup scheduling, manual backup, and backup archive management.
+
+![Settings — backup](images/settings-backup.png)
+
+### System
+
+Application logs, password management, and service management commands.
+
+![Settings — system](images/settings-system.png)
+
+---
+
+## About
+
+Project info, software stack, credits, and sponsorship.
+
+![About page](images/about.png)
 
 ---
 
