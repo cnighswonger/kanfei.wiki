@@ -13,9 +13,9 @@ Kanfei serves HTTP on port 8000 by default. **All traffic — including API resp
 
 The recommended approach is a **reverse proxy** that terminates TLS in front of Kanfei.
 
-### Option A: Caddy (automatic TLS)
+### Option A: [Caddy](https://caddyserver.com/) (automatic TLS)
 
-Caddy automatically obtains and renews Let's Encrypt certificates. This is the simplest path if you have a public domain name pointed at the host.
+Caddy automatically obtains and renews Let's Encrypt certificates. This is the simplest path if you have a public domain name pointed at the host. See the [Caddy docs](https://caddyserver.com/docs/) for installation and configuration details.
 
 ```
 weather.example.com {
@@ -34,7 +34,7 @@ https://192.168.12.39 {
 }
 ```
 
-### Option B: nginx
+### Option B: [nginx](https://nginx.org/)
 
 ```nginx
 server {
@@ -72,7 +72,7 @@ server {
 }
 ```
 
-Use [certbot](https://certbot.eff.org/) to obtain and renew Let's Encrypt certificates.
+Use [certbot](https://certbot.eff.org/) to obtain and renew Let's Encrypt certificates. See the [nginx reverse proxy docs](https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/) for more on proxying and WebSocket support.
 
 ### Post-TLS checklist
 
