@@ -1,6 +1,6 @@
 # Screenshots
 
-A visual tour of Kanfei's dashboard, features, and integrations.
+A visual tour of Kanfei's dashboard, features, and integrations. Click any image to view it at full resolution.
 
 Screenshots are organized by area. Each image is captioned with a brief description. To update a screenshot, replace the corresponding file in `images/` using the naming convention below and push to the wiki repo.
 
@@ -12,31 +12,29 @@ Screenshots are organized by area. Each image is captioned with a brief descript
 
 The main dashboard features SVG gauges on a drag-and-resize 12-column grid with weather-driven background imagery.
 
-![Dashboard — dark theme with weather background](images/dashboard-dark.png)
+<a href="images/dashboard-dark.png"><img src="images/dashboard-dark.png" alt="Dashboard — dark theme with weather background"></a>
 
 ### Sparkline Trends
 
 Tiles can expand to show sparkline trend charts for recent readings.
 
-![Dashboard — sparkline trends](images/dashboard-sparklines.png)
+<a href="images/dashboard-sparklines.png"><img src="images/dashboard-sparklines.png" alt="Dashboard — sparkline trends"></a>
 
 ### Light Theme
 
-![Dashboard — light theme](images/dashboard-light.png)
+<a href="images/dashboard-light.png"><img src="images/dashboard-light.png" alt="Dashboard — light theme"></a>
 
 ### Classic Instrumental Theme
 
 The brass-and-cream analog aesthetic.
 
-![Dashboard — classic theme](images/dashboard-classic.png)
+<a href="images/dashboard-classic.png"><img src="images/dashboard-classic.png" alt="Dashboard — classic theme"></a>
 
 ### Mobile Layout
 
 Responsive layout on phone-width screens with stacked gauge tiles.
 
-![Dashboard — mobile](images/dashboard-mobile.jpeg)
-
-![Dashboard — mobile sparkline popup](images/dashboard-mobile-sparkline.jpeg)
+<a href="images/dashboard-mobile.jpeg"><img src="images/dashboard-mobile.jpeg" width="300" alt="Dashboard — mobile"></a>  <a href="images/dashboard-mobile-sparkline.jpeg"><img src="images/dashboard-mobile-sparkline.jpeg" width="300" alt="Dashboard — mobile sparkline popup"></a>
 
 ---
 
@@ -44,7 +42,7 @@ Responsive layout on phone-width screens with stacked gauge tiles.
 
 Highcharts time-series with selectable sensor, date range, and resolution.
 
-![History chart](images/history-chart.png)
+<a href="images/history-chart.png"><img src="images/history-chart.png" alt="History chart"></a>
 
 ---
 
@@ -52,7 +50,7 @@ Highcharts time-series with selectable sensor, date range, and resolution.
 
 Zambretti barometric algorithm blended with NWS API data.
 
-![Forecast page](images/forecast.png)
+<a href="images/forecast.png"><img src="images/forecast.png" alt="Forecast page"></a>
 
 ---
 
@@ -60,7 +58,7 @@ Zambretti barometric algorithm blended with NWS API data.
 
 Sunrise/sunset arc, twilight bands, and moon phase with illumination.
 
-![Astronomy page](images/astronomy.png)
+<a href="images/astronomy.png"><img src="images/astronomy.png" alt="Astronomy page"></a>
 
 ---
 
@@ -68,7 +66,7 @@ Sunrise/sunset arc, twilight bands, and moon phase with illumination.
 
 AI-powered hyper-local weather intelligence (optional add-on).
 
-<!-- ![Nowcast page](images/nowcast.png) -->
+<!-- <a href="images/nowcast.png"><img src="images/nowcast.png" alt="Nowcast page"></a> -->
 *Screenshot needed: `images/nowcast.png`*
 
 ---
@@ -77,7 +75,7 @@ AI-powered hyper-local weather intelligence (optional add-on).
 
 Rule-based go/no-go engine with product thresholds and outcome feedback.
 
-![Spray Advisor page](images/spray-advisor.png)
+<a href="images/spray-advisor.png"><img src="images/spray-advisor.png" alt="Spray Advisor page"></a>
 
 ---
 
@@ -85,7 +83,7 @@ Rule-based go/no-go engine with product thresholds and outcome feedback.
 
 Active alert monitoring for your station location.
 
-<!-- ![NWS alerts](images/nws-alerts.png) -->
+<!-- <a href="images/nws-alerts.png"><img src="images/nws-alerts.png" alt="NWS alerts"></a> -->
 *Screenshot needed: `images/nws-alerts.png`*
 
 ---
@@ -98,29 +96,29 @@ First-run wizard for hardware detection, location, preferences, and admin accoun
 
 Select hardware type and configure connection settings.
 
-![Setup wizard — station selection](images/setup-wizard-station.png)
+<a href="images/setup-wizard-station.png"><img src="images/setup-wizard-station.png" alt="Setup wizard — station selection"></a>
 
 Auto-detect confirms the station is reachable.
 
-![Setup wizard — station detected](images/setup-wizard-detect.png)
+<a href="images/setup-wizard-detect.png"><img src="images/setup-wizard-detect.png" alt="Setup wizard — station detected"></a>
 
 ### Step 2: Location
 
 Set station coordinates and elevation via map or manual entry.
 
-![Setup wizard — location](images/setup-wizard-location.png)
+<a href="images/setup-wizard-location.png"><img src="images/setup-wizard-location.png" alt="Setup wizard — location"></a>
 
 ### Step 3: Preferences
 
 Choose display units and enable optional services.
 
-![Setup wizard — preferences](images/setup-wizard-preferences.png)
+<a href="images/setup-wizard-preferences.png"><img src="images/setup-wizard-preferences.png" alt="Setup wizard — preferences"></a>
 
 ### Step 4: Account
 
 Create the admin account for Settings and management access.
 
-![Setup wizard — account creation](images/setup-wizard-account.png)
+<a href="images/setup-wizard-account.png"><img src="images/setup-wizard-account.png" alt="Setup wizard — account creation"></a>
 
 ---
 
@@ -130,49 +128,49 @@ Create the admin account for Settings and management access.
 
 Station connection, hardware config, and WeatherLink calibration.
 
-![Settings — station](images/settings-station.png)
+<a href="images/settings-station.png"><img src="images/settings-station.png" alt="Settings — station"></a>
 
 ### Display
 
 Units, theme, timezone, and weather background settings.
 
-![Settings — display](images/settings-display.png)
+<a href="images/settings-display.png"><img src="images/settings-display.png" alt="Settings — display"></a>
 
 ### Services
 
 Weather Underground and CWOP/APRS upload integrations.
 
-![Settings — services](images/settings-services.png)
+<a href="images/settings-services.png"><img src="images/settings-services.png" alt="Settings — services"></a>
 
 ### Bots
 
 Telegram and Discord bot configuration.
 
-![Settings — bots](images/settings-bots.png)
+<a href="images/settings-bots.png"><img src="images/settings-bots.png" alt="Settings — bots"></a>
 
 ### Alerts
 
 Custom alert threshold configuration.
 
-![Settings — alerts](images/settings-alerts.png)
+<a href="images/settings-alerts.png"><img src="images/settings-alerts.png" alt="Settings — alerts"></a>
 
 ### Database
 
 Database overview, table stats, and sensor reading compaction.
 
-![Settings — database](images/settings-database.png)
+<a href="images/settings-database.png"><img src="images/settings-database.png" alt="Settings — database"></a>
 
 ### Backup
 
 Automatic backup scheduling, manual backup, and backup archive management.
 
-![Settings — backup](images/settings-backup.png)
+<a href="images/settings-backup.png"><img src="images/settings-backup.png" alt="Settings — backup"></a>
 
 ### System
 
 Application logs, password management, and service management commands.
 
-![Settings — system](images/settings-system.png)
+<a href="images/settings-system.png"><img src="images/settings-system.png" alt="Settings — system"></a>
 
 ---
 
@@ -180,7 +178,7 @@ Application logs, password management, and service management commands.
 
 Project info, software stack, credits, and sponsorship.
 
-![About page](images/about.png)
+<a href="images/about.png"><img src="images/about.png" alt="About page"></a>
 
 ---
 
@@ -190,11 +188,11 @@ Commands and notifications as seen in the Telegram client.
 
 ### Mobile client
 
-![Telegram — /current on mobile](images/telegram-current.jpeg)
+<a href="images/telegram-current.jpeg"><img src="images/telegram-current.jpeg" width="300" alt="Telegram — /current on mobile"></a>
 
 ### Desktop client
 
-![Telegram — /current on desktop](images/telegram-desktop.png)
+<a href="images/telegram-desktop.png"><img src="images/telegram-desktop.png" alt="Telegram — /current on desktop"></a>
 
 ---
 
@@ -202,7 +200,7 @@ Commands and notifications as seen in the Telegram client.
 
 Slash commands and notifications as seen in the Discord client.
 
-![Discord — /current command in channel](images/discord-current.png)
+<a href="images/discord-current.png"><img src="images/discord-current.png" alt="Discord — /current command in channel"></a>
 
 ---
 
@@ -210,7 +208,7 @@ Slash commands and notifications as seen in the Discord client.
 
 Session authentication login page.
 
-![Login page](images/login.png)
+<a href="images/login.png"><img src="images/login.png" alt="Login page"></a>
 
 ---
 
@@ -219,7 +217,8 @@ Session authentication login page.
 1. Take the screenshot and save as PNG.
 2. Name it following the convention: `images/<section>-<description>.png`
 3. Place it in the `images/` directory in the wiki repo.
-4. Uncomment the `![...]()` image line and remove the *Screenshot needed* placeholder.
-5. Commit and push.
+4. For desktop/landscape images, use: `<a href="images/name.png"><img src="images/name.png" alt="Description"></a>`
+5. For mobile/portrait images, add `width="300"`: `<a href="images/name.png"><img src="images/name.png" width="300" alt="Description"></a>`
+6. Commit and push.
 
 To replace an existing screenshot, overwrite the file with the same name — all references update automatically.
