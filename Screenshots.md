@@ -92,13 +92,35 @@ Active alert monitoring for your station location.
 
 ## Setup Wizard
 
-First-run wizard for hardware detection, location, and preferences.
+First-run wizard for hardware detection, location, preferences, and admin account creation.
 
-<!-- ![Setup wizard — hardware detection](images/setup-wizard-detect.png) -->
-*Screenshot needed: `images/setup-wizard-detect.png`*
+### Step 1: Station
 
-<!-- ![Setup wizard — location](images/setup-wizard-location.png) -->
-*Screenshot needed: `images/setup-wizard-location.png`*
+Select hardware type and configure connection settings.
+
+![Setup wizard — station selection](images/setup-wizard-station.png)
+
+Auto-detect confirms the station is reachable.
+
+![Setup wizard — station detected](images/setup-wizard-detect.png)
+
+### Step 2: Location
+
+Set station coordinates and elevation via map or manual entry.
+
+![Setup wizard — location](images/setup-wizard-location.png)
+
+### Step 3: Preferences
+
+Choose display units and enable optional services.
+
+![Setup wizard — preferences](images/setup-wizard-preferences.png)
+
+### Step 4: Account
+
+Create the admin account for Settings and management access.
+
+![Setup wizard — account creation](images/setup-wizard-account.png)
 
 ---
 
