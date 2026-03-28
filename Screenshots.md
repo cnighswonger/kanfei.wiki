@@ -32,10 +32,11 @@ The brass-and-cream analog aesthetic.
 
 ### Mobile Layout
 
-Responsive layout on phone-width screens.
+Responsive layout on phone-width screens with stacked gauge tiles.
 
-<!-- ![Dashboard — mobile](images/dashboard-mobile.png) -->
-*Screenshot needed: `images/dashboard-mobile.png`*
+![Dashboard — mobile](images/dashboard-mobile.jpeg)
+
+![Dashboard — mobile sparkline popup](images/dashboard-mobile-sparkline.jpeg)
 
 ---
 
@@ -166,8 +167,7 @@ Project info, software stack, credits, and sponsorship.
 
 Commands and notifications as seen in the Telegram client.
 
-<!-- ![Telegram — /current command](images/telegram-current.png) -->
-*Screenshot needed: `images/telegram-current.png`*
+![Telegram — /current command responses](images/telegram-current.jpeg)
 
 <!-- ![Telegram — alert notification](images/telegram-alert.png) -->
 *Screenshot needed: `images/telegram-alert.png`*
