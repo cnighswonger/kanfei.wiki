@@ -3,6 +3,21 @@
 Base path: `/api`
 Live stream: `/ws/live`
 
+## Authentication
+
+Kanfei uses a two-tier API. **Public** endpoints (weather data) require no authentication. **Admin** endpoints (configuration, management, secrets) require a valid session or API key.
+
+- `POST /api/auth/setup-admin` — create the initial admin account (only works when no users exist)
+- `POST /api/auth/login` — authenticate; returns `knf_session` cookie
+- `POST /api/auth/logout` — revoke current session
+- `GET /api/auth/me` — current user info or `setup_required` flag
+- `POST /api/auth/change-password` — update admin password
+- `POST /api/auth/api-keys` — generate new API key (full key shown once)
+- `GET /api/auth/api-keys` — list API keys (prefix and metadata only)
+- `DELETE /api/auth/api-keys/{id}` — revoke an API key
+
+Admin endpoints return **401** if unauthenticated or **403** if insufficient permissions. Authenticate via session cookie (browser) or `Authorization: Bearer knf_...` header (scripts).
+
 ## Current and History
 
 - `GET /api/current`

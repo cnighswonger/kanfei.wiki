@@ -80,6 +80,7 @@ After enabling HTTPS:
 
 - Verify the dashboard loads over `https://`
 - Verify live data updates work (WebSocket at `wss://`)
+- Verify the session cookie (`knf_session`) is emitted with the `Secure` flag — it is set automatically when the app detects HTTPS (directly or via `X-Forwarded-Proto` header from the proxy)
 - Enable HSTS once stable (`Strict-Transport-Security` header)
 - If using bots, confirm outbound connections (Telegram/Discord) still work — they connect outbound to platform servers, not through the proxy
 - Update any bookmarks or integrations that reference `http://`
@@ -109,12 +110,39 @@ Handling guidance:
 
 ## Authentication Model
 
-Kanfei does not implement a built-in authentication or authorization layer for API routes. It is designed for single-user, self-hosted operation on a trusted network.
+Kanfei uses a two-tier API model:
 
-If exposing beyond trusted networks, place an authentication layer at the proxy boundary:
+| Tier | Auth | Examples |
+|------|------|----------|
+| **Public** | None | `/api/current`, `/api/history`, `/api/forecast`, `/api/astronomy`, `/api/nowcast` (GET) |
+| **Admin** | Required | `/api/config`, `/api/backup/*`, `/api/db-admin/*`, `/api/setup/*`, `/api/telegram/*`, `/api/discord/*`, `/api/station/*`, `/api/logs/*` |
+
+### Session authentication (primary)
+
+Browser-based access uses a session cookie:
+- **Cookie name**: `knf_session`
+- **Attributes**: `HttpOnly`, `SameSite=Lax`, `Secure` (when HTTPS detected via scheme or `X-Forwarded-Proto`)
+- **Expiry**: 72-hour sliding window (extends on each authenticated request)
+- Credentials are bcrypt-hashed; the admin account is created during the setup wizard
+
+### API key authentication (programmatic)
+
+For scripts and integrations, generate API keys from the Settings UI:
+- Format: `knf_` prefix + 43-character token (47 characters total)
+- Passed via `Authorization: Bearer knf_...` header
+- Full key is shown once at creation and never retrievable again (SHA-256 hash stored)
+- Keys can be revoked from the Settings UI
+
+### Secret masking
+
+`GET /api/config` masks sensitive values (bot tokens, API keys, upload credentials). Full values are accepted on write but never echoed back.
+
+### Additional network-layer hardening
+
+For internet-facing deployments, consider layering additional controls at the proxy boundary:
 - VPN (WireGuard, Tailscale)
 - SSO proxy (Authelia, Authentik, oauth2-proxy)
-- HTTP basic auth at the reverse proxy
+- IP allowlisting at the firewall
 
 ## Host Security
 

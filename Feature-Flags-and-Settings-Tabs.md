@@ -38,6 +38,7 @@ The Settings page is a broad operational surface including:
 - messaging bots (Telegram, Discord) — in dedicated **Bots** tab
 - usage/cost monitoring
 - DB admin operations
+- account management (password change, API key generation/revocation)
 
 ## Key Config Buckets
 

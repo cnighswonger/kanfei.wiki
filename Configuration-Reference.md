@@ -142,7 +142,15 @@ See [Discord Bot](Discord-Bot) for setup guide.
 - `usage_budget_auto_pause`
 - `usage_budget_paused`
 
+## CORS
+
+Controlled via environment variable (not in `station_config`):
+
+- `KANFEI_CORS_ORIGINS` (env var, default `""`) — comma-separated list of allowed cross-origin domains. Empty means same-origin only, which is correct for the default deployment where the frontend is served by the same uvicorn instance.
+
 ## Notes
 
+- Admin API endpoints require session or API key authentication. Public weather data endpoints (`/api/current`, `/api/history`, `/api/forecast`, `/api/astronomy`, `/api/nowcast`) are unauthenticated. See [Security and Networking](Security-and-Networking) for details.
+- `GET /api/config` masks sensitive values (bot tokens, API keys). Full values are accepted on write but never echoed back.
 - Hardware operations (archive sync, calibration writes, rain resets) are available through dedicated API endpoints and IPC commands. Not all operations are supported by all hardware — the driver declares its capabilities, and the UI adapts accordingly.
 - Some config changes are immediate; connection parameter changes may require reconnect.

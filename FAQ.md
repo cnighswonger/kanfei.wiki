@@ -64,4 +64,4 @@ Always take a backup before compact/purge operations or upgrades.
 
 ## Is there built-in authentication?
 
-Current implementation is oriented to trusted/self-hosted networks. If exposed externally, add authentication and TLS at the reverse proxy/network layer.
+Yes. Kanfei has session-based authentication with API key support. Public weather data endpoints are unauthenticated; all admin endpoints (config, backups, hardware control, bot settings) require login. The admin account is created during the setup wizard. API keys can be generated from the Settings UI for scripts and integrations. See [Security and Networking](Security-and-Networking) for details.
