@@ -1,47 +1,128 @@
 # Security and Networking
 
-Kanfei is typically deployed on a trusted LAN/self-hosted environment. This page covers hardening basics.
+Kanfei is designed for trusted LAN and self-hosted environments. It does not include a built-in TLS termination layer or authentication system — these are expected to be provided at the infrastructure level. This page covers hardening guidance and concrete configuration examples.
+
+## Transport Security (TLS/HTTPS)
+
+Kanfei serves HTTP on port 8000 by default. **All traffic — including API responses containing configuration values, bot tokens, and API keys — is transmitted in cleartext.** On a trusted, isolated LAN segment this may be acceptable, but any of the following situations require TLS:
+
+- The Kanfei host is reachable from untrusted networks
+- The LAN segment has untrusted devices or users
+- Bot tokens, nowcast API keys, or upload credentials are configured
+- Remote access is needed (VPN, Tailscale, Cloudflare Tunnel, etc.)
+
+The recommended approach is a **reverse proxy** that terminates TLS in front of Kanfei.
+
+### Option A: Caddy (automatic TLS)
+
+Caddy automatically obtains and renews Let's Encrypt certificates. This is the simplest path if you have a public domain name pointed at the host.
+
+```
+weather.example.com {
+    reverse_proxy localhost:8000
+}
+```
+
+Caddy handles HTTPS redirect, HSTS, certificate renewal, and WebSocket upgrade automatically. No additional configuration needed for `/ws/live`.
+
+For LAN-only with a self-signed cert:
+
+```
+https://192.168.12.39 {
+    tls internal
+    reverse_proxy localhost:8000
+}
+```
+
+### Option B: nginx
+
+```nginx
+server {
+    listen 80;
+    server_name weather.example.com;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    server_name weather.example.com;
+
+    ssl_certificate     /etc/letsencrypt/live/weather.example.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/weather.example.com/privkey.pem;
+
+    # HSTS — enable after confirming HTTPS works
+    # add_header Strict-Transport-Security "max-age=63072000; includeSubDomains" always;
+
+    location / {
+        proxy_pass http://127.0.0.1:8000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    location /ws/live {
+        proxy_pass http://127.0.0.1:8000/ws/live;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host $host;
+        proxy_read_timeout 86400s;
+    }
+}
+```
+
+Use [certbot](https://certbot.eff.org/) to obtain and renew Let's Encrypt certificates.
+
+### Post-TLS checklist
+
+After enabling HTTPS:
+
+- Verify the dashboard loads over `https://`
+- Verify live data updates work (WebSocket at `wss://`)
+- Enable HSTS once stable (`Strict-Transport-Security` header)
+- If using bots, confirm outbound connections (Telegram/Discord) still work — they connect outbound to platform servers, not through the proxy
+- Update any bookmarks or integrations that reference `http://`
 
 ## Network Exposure
 
 Default app bind is `0.0.0.0:8000`.
 
 Recommendations:
-1. Restrict inbound access at firewall/router.
-2. Prefer reverse proxy with TLS if exposing beyond LAN.
-3. Avoid direct internet exposure of raw app port.
-
-## Reverse Proxy Considerations
-
-If using nginx/caddy/traefik:
-- forward HTTP traffic to app backend
-- pass WebSocket upgrade headers for `/ws/live`
-- set sane timeouts for long-lived WS connections
+1. Restrict inbound access at firewall/router to trusted source IPs.
+2. Use a reverse proxy with TLS (see above).
+3. Do not expose the raw app port directly to the internet.
+4. Bind to `127.0.0.1:8000` if the reverse proxy runs on the same host — this prevents direct access to the unencrypted port.
 
 ## Secrets and Sensitive Config
 
 Sensitive values include:
-- API keys (`nowcast_api_key`, `anthropic_admin_api_key`, WU keys)
-- station identifiers and callsigns (context-dependent)
+- Bot tokens (`bot_telegram_token`, `bot_discord_token`)
+- API keys (`anthropic_admin_api_key`, `nowcast_remote_api_key`, WU keys)
+- Station identifiers and callsigns (context-dependent)
 
 Handling guidance:
-- restrict filesystem permissions on `.env` and DB
-- avoid sharing full config exports publicly
-- rotate keys if leaked
+- Restrict filesystem permissions on `.env` and the SQLite database
+- Avoid sharing full config exports publicly
+- Rotate keys immediately if leaked
+- Bot tokens are redacted from API error responses, but are stored in plaintext in the database — protect database file access
 
 ## Authentication Model
 
-Current repo implementation focuses on local/self-host operation and does not implement a full authN/authZ layer for API routes.
+Kanfei does not implement a built-in authentication or authorization layer for API routes. It is designed for single-user, self-hosted operation on a trusted network.
 
-If exposing beyond trusted networks, place an authentication layer at the proxy boundary (VPN, SSO proxy, or HTTP auth gateway).
+If exposing beyond trusted networks, place an authentication layer at the proxy boundary:
+- VPN (WireGuard, Tailscale)
+- SSO proxy (Authelia, Authentik, oauth2-proxy)
+- HTTP basic auth at the reverse proxy
 
 ## Host Security
 
 Baseline host hardening:
-- run under non-root service user
-- keep OS and dependencies patched
-- minimize open ports
-- isolate service account privileges
+- Run under a non-root service user
+- Keep OS and dependencies patched
+- Minimize open ports
+- Isolate service account privileges
 
 ## Hardware Device Access
 
@@ -51,17 +132,23 @@ Baseline host hardening:
 ## Data Protection
 
 Primary at-rest data:
-- weather/time-series DB
-- configuration values in `station_config`
-- optional custom asset uploads
+- Weather/time-series database (SQLite)
+- Configuration values in `station_config` (includes bot tokens and API keys)
+- Optional custom asset uploads
 
 Recommendations:
-- encrypted disk or encrypted backup target
-- regular backup validation restores
-- retention policies to limit unnecessary data growth
+- Encrypted disk or encrypted backup target
+- Regular backup validation restores
+- Retention policies to limit unnecessary data growth
 
 ## Availability and Recovery
 
-- Use service manager restarts for crash recovery.
-- Keep backup/restore steps documented and tested.
-- Monitor critical endpoints (`/api/station`, `/api/current`) for freshness.
+- Use service manager restarts for crash recovery
+- Keep backup/restore steps documented and tested
+- Monitor critical endpoints (`/api/station`, `/api/current`) for freshness
+
+## Related Pages
+
+- [Installation and Deployment](Installation-and-Deployment)
+- [Operations Runbook](Operations-Runbook)
+- [Troubleshooting](Troubleshooting)
