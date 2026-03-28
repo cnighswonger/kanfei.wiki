@@ -1,6 +1,6 @@
 # Security and Networking
 
-Kanfei is designed for trusted LAN and self-hosted environments. It does not include a built-in TLS termination layer or authentication system — these are expected to be provided at the infrastructure level. This page covers hardening guidance and concrete configuration examples.
+Kanfei is designed for trusted LAN and self-hosted environments. It includes built-in session and API key authentication (see [Authentication Model](#authentication-model) below), but does not include a TLS termination layer — HTTPS is expected to be provided at the infrastructure level via a reverse proxy. This page covers the authentication design, TLS setup, and hardening guidance.
 
 ## Transport Security (TLS/HTTPS)
 
@@ -114,8 +114,8 @@ Kanfei uses a two-tier API model:
 
 | Tier | Auth | Examples |
 |------|------|----------|
-| **Public** | None | `/api/current`, `/api/history`, `/api/forecast`, `/api/astronomy`, `/api/nowcast` (GET) |
-| **Admin** | Required | `/api/config`, `/api/backup/*`, `/api/db-admin/*`, `/api/setup/*`, `/api/telegram/*`, `/api/discord/*`, `/api/station/*`, `/api/logs/*` |
+| **Public** | None | `/api/current`, `/api/history`, `/api/forecast`, `/api/astronomy`, `/api/nowcast` (GET), `/api/metar`, `/api/aprs`, `/api/public/weather`, `/api/station` (GET), `/api/setup/status`, `/ws/live` |
+| **Admin** | Required | `/api/config`, `/api/backup/*`, `/api/db-admin/*`, `/api/setup/probe`, `/api/setup/complete`, `/api/setup/reconnect`, `/api/telegram/*`, `/api/discord/*`, `/api/station/sync-time`, `/api/logs/*`, `/api/auth/*` (except login/setup-admin) |
 
 ### Session authentication (primary)
 

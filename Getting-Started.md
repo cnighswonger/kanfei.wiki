@@ -46,11 +46,12 @@ Open:
 
 Kanfei checks setup state from the database. If setup is incomplete, the UI opens a setup wizard to collect:
 
+- **admin account** — username and password (created once; required for all configuration and management)
 - hardware type and connection parameters (serial port or network address)
 - location (lat/lon/elevation)
 - units and selected options
 
-The wizard auto-detects connected station hardware when possible.
+The wizard auto-detects connected station hardware when possible. After setup, you'll need to log in to access Settings and other admin features. Weather data pages (Dashboard, History, Forecast, Astronomy) are always publicly accessible.
 
 ## No Hardware Connected
 

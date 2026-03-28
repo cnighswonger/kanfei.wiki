@@ -18,7 +18,7 @@ Kanfei uses a two-tier API. **Public** endpoints (weather data) require no authe
 
 Admin endpoints return **401** if unauthenticated or **403** if insufficient permissions. Authenticate via session cookie (browser) or `Authorization: Bearer knf_...` header (scripts).
 
-## Current and History
+## Current and History (public)
 
 - `GET /api/current`
 Latest sensor reading + derived values.
@@ -29,27 +29,28 @@ Time-series sensor data.
 - `GET /api/export?...`
 CSV export for a selected range/resolution.
 
-## Forecast and Astronomy
+## Forecast and Astronomy (public)
 
 - `GET /api/forecast`
 - `GET /api/astronomy`
 
 ## Station / Setup / Config
 
-- `GET /api/station`
-- `POST /api/station/sync-time`
+Public:
+- `GET /api/station` — station info and connection status
+- `GET /api/setup/status` — setup completion state
 
-- `GET /api/setup/status`
+Admin:
+- `POST /api/station/sync-time`
 - `GET /api/setup/serial-ports`
 - `POST /api/setup/probe`
 - `POST /api/setup/auto-detect`
 - `POST /api/setup/complete`
 - `POST /api/setup/reconnect`
-
-- `GET /api/config`
+- `GET /api/config` — returns config with secrets masked
 - `PUT /api/config`
 
-## Hardware Control
+## Hardware Control (admin)
 
 These endpoints are capability-gated — availability depends on the connected station's driver. Not all hardware supports all operations.
 
@@ -59,12 +60,13 @@ These endpoints are capability-gated — availability depends on the connected s
 - `POST /api/weatherlink/clear-rain-yearly`
 - `POST /api/weatherlink/force-archive`
 
-## Output Formats
+## Output Formats (public)
 
 - `GET /api/metar` — METAR-formatted string from current conditions (requires `metar_enabled`)
 - `GET /api/aprs` — APRS-formatted weather packet string (requires CWOP configuration)
+- `GET /api/public/weather` — public weather data endpoint
 
-## Backgrounds
+## Backgrounds (admin)
 
 Custom weather background image management:
 
@@ -76,8 +78,10 @@ Valid scenes: `clear-day`, `clear-night`, `dawn`, `dusk`, `rain`, `rain-night`, 
 
 ## Nowcast
 
-Available in all modes:
+Public:
 - `GET /api/nowcast`
+
+Admin:
 - `POST /api/nowcast/generate`
 - `GET /api/nowcast/status`
 - `GET /api/nowcast/presets`
@@ -91,7 +95,7 @@ Additional endpoints (local mode with full package only):
 - `GET /api/nowcast/radar`
 - `GET /api/nowcast/radar/{id}`
 
-## Spray Advisor
+## Spray Advisor (admin)
 
 - `GET /api/spray/products`
 - `POST /api/spray/products`
@@ -112,15 +116,15 @@ Additional endpoints (local mode with full package only):
 - `GET /api/spray/products/{id}/outcomes`
 - `GET /api/spray/products/{id}/stats`
 
-## Telegram Bot
+## Telegram Bot (admin)
 
 - `POST /api/telegram/test` — send a test message using saved token and chat ID; returns success/error (token sanitized from errors)
 
-## Discord Bot
+## Discord Bot (admin)
 
 - `POST /api/discord/test` — send a test message to a channel; accepts `token` and `channel_id` in request body; returns success/error (token sanitized from errors)
 
-## Backup
+## Backup (admin)
 
 - `POST /api/backup` — trigger a backup, returns manifest
 - `GET /api/backup/list` — list existing backups
@@ -128,7 +132,7 @@ Additional endpoints (local mode with full package only):
 - `POST /api/backup/restore` — upload and restore a backup (requires `confirm=RESTORE`)
 - `DELETE /api/backup/{name}` — delete a backup
 
-## Usage and DB Admin
+## Usage and DB Admin (admin)
 
 - `GET /api/usage/local`
 - `GET /api/usage/status`
@@ -142,11 +146,11 @@ Additional endpoints (local mode with full package only):
 - `DELETE /api/db-admin/purge-all`
 - `POST /api/db-admin/compact`
 
-## Logs
+## Logs (admin)
 
 - `GET /api/logs?level=WARNING&limit=100` — recent log entries from the in-memory ring buffer (WARNING+ by default)
 
-## WebSocket (`/ws/live`)
+## WebSocket (`/ws/live`, public)
 
 Behavior:
 - Server sends initial `connection_status` message.

@@ -49,6 +49,7 @@ Primary database: SQLite (WAL mode enabled during initialization).
 Key tables include:
 - `sensor_readings`
 - `station_config`
+- `users`, `sessions`, `api_keys` (authentication)
 - nowcast history/knowledge/verification tables
 - spray product/schedule/outcome tables
 - archive records
@@ -56,10 +57,18 @@ Key tables include:
 ## Frontend Architecture
 
 - React + TypeScript + Vite SPA
-- Route-based pages (`Dashboard`, `History`, `Forecast`, `Astronomy`, `Settings`, `About`)
+- Route-based pages (`Dashboard`, `History`, `Forecast`, `Astronomy`, `Settings`, `About`, `Login`)
 - `Nowcast` and `Spray` pages are feature-flag controlled
-- Setup wizard is shown until `setup_complete` is true
+- Setup wizard is shown until `setup_complete` is true (includes admin account creation)
+- `AuthContext` manages session state; 401 responses redirect to Login
+- Weather data pages are public; Settings and admin actions require login
 - Weather data context consumes REST + WebSocket updates
+
+## Security
+
+- Admin API endpoints require session cookie or API key authentication; public weather data endpoints are unauthenticated. See [Security and Networking](Security-and-Networking) for details.
+- CORS is restricted to a configurable allowlist (`KANFEI_CORS_ORIGINS` env var; empty = same-origin only).
+- OpenAPI/Swagger docs are disabled in production (no schema exposure).
 
 ## Reliability Characteristics
 
