@@ -22,15 +22,13 @@ Tiles can expand to show sparkline trend charts for recent readings.
 
 ### Light Theme
 
-<!-- ![Dashboard — light theme](images/dashboard-light.png) -->
-*Screenshot needed: `images/dashboard-light.png`*
+![Dashboard — light theme](images/dashboard-light.png)
 
 ### Classic Instrumental Theme
 
 The brass-and-cream analog aesthetic.
 
-<!-- ![Dashboard — classic theme](images/dashboard-classic.png) -->
-*Screenshot needed: `images/dashboard-classic.png`*
+![Dashboard — classic theme](images/dashboard-classic.png)
 
 ### Mobile Layout
 
