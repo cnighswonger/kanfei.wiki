@@ -77,8 +77,7 @@ AI-powered hyper-local weather intelligence (optional add-on).
 
 Rule-based go/no-go engine with product thresholds and outcome feedback.
 
-<!-- ![Spray Advisor page](images/spray-advisor.png) -->
-*Screenshot needed: `images/spray-advisor.png`*
+![Spray Advisor page](images/spray-advisor.png)
 
 ---
 
