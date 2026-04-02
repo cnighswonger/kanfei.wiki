@@ -76,6 +76,14 @@ Custom weather background image management:
 
 Valid scenes: `clear-day`, `clear-night`, `dawn`, `dusk`, `rain`, `rain-night`, `storm`, `snow`.
 
+## Map Data (public)
+
+Interactive map station observations, alert polygons, and isobar contours. Requires `map_enabled`.
+
+- `GET /api/map/nearby-stations?radius=<mi>&limit=<n>&zoom=<z>` — nearby station observations (IEM ASOS, APRS/CWOP) within radius, thinned for zoom level
+- `GET /api/map/alerts` — NWS alert polygons for the station's location
+- `GET /api/map/isobars` — pressure isobar contours computed via IDW interpolation of nearby station data
+
 ## Nowcast
 
 Public:

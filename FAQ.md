@@ -55,12 +55,9 @@ Upload integrations are configurable features. Verify `wu_enabled` and `cwop_ena
 
 ## How do I back up Kanfei?
 
-Back up:
-- SQLite DB file
-- `.env`
-- custom assets/background uploads
+Kanfei has a built-in backup system. Enable automatic backups in **Settings > Backup**, use the CLI (`python station.py backup`), or trigger via the API (`POST /api/backup`). The built-in system archives the database and custom backgrounds with automatic retention rotation. Also back up your `.env` or `/etc/kanfei/kanfei.conf` configuration file separately.
 
-Always take a backup before compact/purge operations or upgrades.
+See [Backup and Restore Playbook](Backup-and-Restore-Playbook) for full details.
 
 ## Is there built-in authentication?
 

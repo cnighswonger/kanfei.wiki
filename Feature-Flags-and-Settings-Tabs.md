@@ -9,11 +9,12 @@ Frontend feature visibility is controlled via config-backed flags loaded from `/
 Primary flags:
 - `nowcast_enabled`
 - `spray_enabled`
+- `map_enabled`
 
 Frontend mapping is implemented in `frontend/src/context/FeatureFlagsContext.tsx`.
 
 Behavior:
-- sidebar/routes for Nowcast and Spray are conditionally shown
+- sidebar/routes for Nowcast, Spray, and Map are conditionally shown
 - routes redirect when disabled
 - Settings changes can refresh flags without full app restart
 

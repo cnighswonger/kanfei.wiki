@@ -122,6 +122,13 @@ See [Telegram Bot](Telegram-Bot) for setup guide.
 
 See [Discord Bot](Discord-Bot) for setup guide.
 
+## Map
+
+- `map_enabled` (bool) — enable interactive weather map view
+- `map_isobar_interval` (int, default `1`) — pressure contour interval in hPa
+- `map_default_layer` (string, default `"Roads"`) — default base layer (`Roads`, `Map`, `Satellite`, `Terrain`)
+- `map_max_radius` (int, default `450`) — maximum station search radius in miles
+
 ## Rain Tracking
 
 - `rain_yesterday` (float — automatically updated at midnight reset)

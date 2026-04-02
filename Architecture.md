@@ -14,7 +14,7 @@ Kanfei uses a two-process backend architecture with a shared SQLite database.
 - FastAPI app serving REST API + built frontend
 - Relays live updates to browser clients via WebSocket
 - Uses IPC client to request hardware actions from logger daemon
-- Runs background services (for example nowcast)
+- Runs background services (nowcast, APRS-IS map collector, bot supervisors)
 
 ## Data Flow
 
@@ -57,8 +57,8 @@ Key tables include:
 ## Frontend Architecture
 
 - React + TypeScript + Vite SPA
-- Route-based pages (`Dashboard`, `History`, `Forecast`, `Astronomy`, `Settings`, `About`, `Login`)
-- `Nowcast` and `Spray` pages are feature-flag controlled
+- Route-based pages (`Dashboard`, `History`, `Forecast`, `Astronomy`, `Map`, `Settings`, `About`, `Login`)
+- `Nowcast`, `Spray`, and `Map` pages are feature-flag controlled
 - Setup wizard is shown until `setup_complete` is true (includes admin account creation)
 - `AuthContext` manages session state; 401 responses redirect to Login
 - Weather data pages are public; Settings and admin actions require login

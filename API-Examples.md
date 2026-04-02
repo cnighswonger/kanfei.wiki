@@ -153,6 +153,22 @@ curl -s "$BASE/api/backgrounds" | jq .
 curl -s "$BASE/api/logs?level=WARNING&limit=50" | jq .
 ```
 
+## Map Data
+
+```bash
+# Nearby stations (default radius and limit)
+curl -s "$BASE/api/map/nearby-stations" | jq .
+
+# Nearby stations with custom radius and zoom
+curl -s "$BASE/api/map/nearby-stations?radius=200&limit=100&zoom=10" | jq .
+
+# NWS alert polygons
+curl -s "$BASE/api/map/alerts" | jq .
+
+# Pressure isobar contours
+curl -s "$BASE/api/map/isobars" | jq .
+```
+
 ## Backup
 
 ```bash

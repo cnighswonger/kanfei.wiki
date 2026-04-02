@@ -1,5 +1,8 @@
 # Glossary
 
+## APRS-IS
+Automatic Packet Reporting System — Internet Service. Kanfei connects to APRS-IS to collect nearby CWOP citizen weather station observations for the Map View.
+
 ## Archive record
 Historical weather record stored by station firmware and/or synchronized into Kanfei archive tables. Not all station types support archive retrieval — check the driver's capabilities.
 
@@ -20,6 +23,12 @@ The `station_driver_type` config key that determines which hardware driver the l
 
 ## HardwareInfo
 Data class returned by `StationDriver.detect_hardware()` containing the station's model name, model code, and capability flags.
+
+## IDW interpolation
+Inverse distance weighting — a spatial interpolation method used by the Map View to generate pressure isobar contours from discrete station observations.
+
+## Isobars
+Lines of equal atmospheric pressure drawn on the Map View. Kanfei computes isobars server-side using IDW interpolation of nearby station barometric readings at configurable intervals (default 1 hPa).
 
 ## IPC
 Inter-process communication between Kanfei web app and logger daemon (TCP JSON protocol).

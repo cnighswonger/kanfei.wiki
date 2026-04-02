@@ -79,6 +79,24 @@ Rule-based go/no-go engine with product thresholds and outcome feedback.
 
 ---
 
+## Map View
+
+Interactive full-page weather map with nearby station observations, pressure isobars, and NWS alert polygons.
+
+### Regional Overview
+
+Station temperature badges, isobar contours, and road overlay across the surrounding region.
+
+<a href="images/map-regional-overview.png" target="_blank"><img src="images/map-regional-overview.png" alt="Map view — regional overview with stations and isobars"></a>
+
+### Station Detail
+
+Zoomed-in view showing station popup with current conditions and tighter isobar contours.
+
+<a href="images/map-station-detail.png" target="_blank"><img src="images/map-station-detail.png" alt="Map view — station detail popup with isobars"></a>
+
+---
+
 ## NWS Alerts
 
 Active alert monitoring for your station location.

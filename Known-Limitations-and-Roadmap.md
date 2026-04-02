@@ -14,7 +14,7 @@ SQLite is appropriate for self-hosted single-instance deployments, but requires 
 
 ## Security model is LAN/self-host oriented
 
-Built-in authentication/authorization layers are not the primary model in current codebase. External exposure should be protected with network/proxy controls.
+Built-in session authentication and API key support protect all admin endpoints. However, Kanfei does not include TLS — HTTPS should be provided via a reverse proxy for any non-trusted-LAN deployment. See [Security and Networking](Security-and-Networking).
 
 ## External dependency sensitivity
 

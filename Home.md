@@ -20,6 +20,7 @@ It combines a logger daemon, a FastAPI web app, and a React dashboard with live 
 ## Quick Links
 
 - [Screenshots](Screenshots)
+- [Map View](Map-View)
 - [Getting Started](Getting-Started)
 - [Supported Hardware](Supported-Hardware)
 - [Installation and Deployment](Installation-and-Deployment)
