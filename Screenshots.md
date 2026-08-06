@@ -97,6 +97,18 @@ Zoomed-in view showing station popup with current conditions and tighter isobar 
 
 ---
 
+## 3D Pressure Field
+
+Interactive pressure surface with station markers, radar, and flow layers.
+
+<a href="images/pressure-field-overview.png" target="_blank"><img src="images/pressure-field-overview.png" alt="3D Pressure Field — overview with radar and station markers"></a>
+
+<a href="images/pressure-field-radar-flow.png" target="_blank"><img src="images/pressure-field-radar-flow.png" alt="3D Pressure Field — radar and flow layers enabled"></a>
+
+<a href="images/pressure-field-perspective.png" target="_blank"><img src="images/pressure-field-perspective.png" alt="3D Pressure Field — rotated perspective showing the pressure surface"></a>
+
+---
+
 ## NWS Alerts
 
 Active alert monitoring for your station location.

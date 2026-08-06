@@ -9,8 +9,8 @@ Drivers marked **in testing** are implemented and awaiting hardware validation â
 | Family | Models | Connection | Status |
 |--------|--------|------------|--------|
 | **Legacy serial** | Weather Monitor II, Wizard III, Wizard II, Perception II, GroWeather, Energy, Health | RS-232 serial (2400 baud) | Stable |
-| **Vantage Pro/Pro2** | VP1, VP2 (6150, 6152, 6153, 6160, 6162, 6163) | RS-232 serial or USB (19200 baud) | [In testing (#1)](https://github.com/cnighswonger/kanfei/issues/1) |
-| **Vantage Vue** | Vue (6250, 6351) | RS-232 serial or USB (19200 baud) | [In testing (#1)](https://github.com/cnighswonger/kanfei/issues/1) |
+| **Vantage Pro/Pro2** | VP1, VP2 (6150, 6152, 6153, 6160, 6162, 6163) | RS-232 serial or USB (19200 baud) | Implemented; hardware validation tracked in [#1](https://github.com/cnighswonger/kanfei/issues/1) |
+| **Vantage Vue** | Vue (6250, 6351) | RS-232 serial or USB (19200 baud) | Implemented; hardware validation tracked in [#1](https://github.com/cnighswonger/kanfei/issues/1) |
 | **WeatherLink IP** | 6555 | Ethernet TCP (port 22222) | [In testing (#6)](https://github.com/cnighswonger/kanfei/issues/6) |
 | **WeatherLink Live** | 6100 | WiFi â€” HTTP + UDP | [In testing (#5)](https://github.com/cnighswonger/kanfei/issues/5) |
 
@@ -48,7 +48,15 @@ Not all hardware supports all features. Each driver declares its capabilities, a
 | `calibration_rw` | Read/write sensor calibration offsets | Davis Legacy, Vantage |
 | `clock_sync` | Set the station's internal clock | Davis Legacy, Vantage |
 | `rain_reset` | Clear rain accumulators | Davis Legacy, Vantage |
-| `hilows` | Retrieve daily/monthly/yearly hi/low records | Davis Legacy, Vantage |
+| `hilows` | Retrieve daily/monthly/yearly hi/low records | Vantage models with LOOP2 |
+| `barometer_cal` | Read/write Vantage barometer calibration via `BAR=` | Vantage |
+| `location_rw` | Read/write console latitude and longitude | Vantage |
+| `archive_period_rw` | Read/write archive interval | Davis Legacy, Vantage |
+
+The legacy driver does not advertise `hilows`; its capabilities are limited to
+the operations implemented by the legacy WeatherLink protocol. Network and
+push-based drivers currently expose no hardware-control capabilities, so the UI
+does not offer serial-console controls for them.
 
 ## Related Pages
 

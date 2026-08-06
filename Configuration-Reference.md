@@ -14,11 +14,17 @@ Kanfei stores runtime configuration in `station_config` (SQLite key/value). Defa
 Which keys apply depends on the station's driver type.
 
 - `station_driver_type` (string, default `"legacy"`) — driver to use for hardware communication
+- `station_connection_type` (`serial`, `network`, `udp`, or `http_push`)
 - `serial_port` (string) — serial device path (serial drivers only)
 - `baud_rate` (int, commonly `2400` or `19200`) — serial baud rate (serial drivers only)
+- `serial_timeout` (seconds)
 - `poll_interval` (seconds)
 
-Network driver keys (`station_ip`, `station_port`) will be added as network driver issues land.
+Network and push-driver keys:
+- `weatherlink_ip`, `weatherlink_port` (WeatherLink IP; port defaults to `22222`)
+- `ecowitt_ip`
+- `tempest_hub_sn`
+- `ambient_listen_port` (defaults to `8080`)
 
 ## Location
 
@@ -75,7 +81,7 @@ Core:
 - `nowcast_disclaimer_accepted`
 - `nowcast_mode` (`local` or `remote` — see [Nowcast System](Nowcast-System))
 - `nowcast_remote_url` (URL of remote nowcast service, used when mode is `remote`)
-- `nowcast_remote_api_key` (API key for remote nowcast service authentication)
+- `nowcast_api_key` (API key for remote nowcast service authentication)
 - `nowcast_model` (default `claude-haiku-4-5-20251001`)
 - `nowcast_interval`
 - `nowcast_horizon`
@@ -92,12 +98,31 @@ Data sources:
 - `nowcast_nearby_max_wu`
 - `nowcast_nearby_aprs_enabled`
 - `nowcast_nearby_max_aprs`
+- `nowcast_nexrad_detection_enabled`
+- `nowcast_nexrad_detection_mode` (`alert` or `always`)
+- `nowcast_fallback_grok_api_key`, `nowcast_fallback_grok_model`
+- `nowcast_fallback_openai_api_key`, `nowcast_fallback_openai_model`
 
 
 ## Spray Advisor
 
 - `spray_enabled`
 - `spray_ai_enabled`
+
+## Channel Mutes
+
+Each channel-mute key suppresses that sensor from outbound reporting while
+leaving local dashboard data intact:
+
+- `channel_mute_outdoor_temperature`
+- `channel_mute_outdoor_humidity`
+- `channel_mute_wind_speed`
+- `channel_mute_wind_direction`
+- `channel_mute_wind_gust`
+- `channel_mute_barometer`
+- `channel_mute_rain_daily`
+- `channel_mute_rain_hour`
+- `channel_mute_rain_24h`
 
 ## Telegram Bot
 
@@ -106,6 +131,8 @@ Data sources:
 - `bot_telegram_chat_id` (string) — comma-separated chat IDs to respond to
 - `bot_telegram_commands` (string, default `"current,status,help"`) — comma-separated enabled commands
 - `bot_telegram_notifications` (string, default `"nowcast,alerts"`) — comma-separated notification types
+- `bot_telegram_conditions_enabled`
+- `bot_telegram_conditions_interval` (minutes, default `30`)
 - `bot_telegram_last_error` (string, read-only) — last error message, auto-populated
 
 See [Telegram Bot](Telegram-Bot) for setup guide.
@@ -118,6 +145,8 @@ See [Telegram Bot](Telegram-Bot) for setup guide.
 - `bot_discord_channel_id` (string) — comma-separated channel IDs for notifications
 - `bot_discord_commands` (string, default `"current,status,help"`) — comma-separated enabled commands
 - `bot_discord_notifications` (string, default `"nowcast,alerts"`) — comma-separated notification types
+- `bot_discord_conditions_enabled`
+- `bot_discord_conditions_interval` (minutes, default `30`)
 - `bot_discord_last_error` (string, read-only) — last error message, auto-populated
 
 See [Discord Bot](Discord-Bot) for setup guide.
@@ -139,6 +168,7 @@ See [Discord Bot](Discord-Bot) for setup guide.
 - `backup_interval_hours` (int) — hours between automatic backups
 - `backup_retention_count` (int) — maximum number of backups to keep
 - `backup_directory` (string) — directory for backup archives
+- `backup_schedule_time` (`HH:MM`; empty means interval from boot)
 - `backup_last_success` (ISO timestamp, read-only)
 - `backup_last_error` (string, read-only)
 

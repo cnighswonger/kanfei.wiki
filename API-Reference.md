@@ -47,8 +47,27 @@ Admin:
 - `POST /api/setup/auto-detect`
 - `POST /api/setup/complete`
 - `POST /api/setup/reconnect`
+- `GET /api/config/flags` — public feature-flag state used by the frontend
 - `GET /api/config` — returns config with secrets masked
 - `PUT /api/config`
+
+## Station Diagnostics and Controls (admin unless noted)
+
+- `GET /api/station/drivers` — driver catalog used by setup
+- `GET /api/station/signal-quality` — console reception diagnostics
+- `GET /api/station/barometer-calibration`
+- `POST /api/station/barometer-calibration` — Vantage `BAR=` calibration
+- `GET /api/station/barometer-reference` — nearby METAR reference observations
+- `GET /api/station/calibration` — Vantage temperature/humidity offsets
+- `POST /api/station/calibration`
+- `POST /api/station/calibration/clear`
+- `GET /api/station/location`
+- `POST /api/station/location` — write the configured location to a Vantage console
+- `GET /api/station/highs-lows` — console-maintained extremes
+- `GET /api/station/rain-preflight`
+- `POST /api/station/yearly-rain` — requires `confirm=OVERWRITE`; irreversible
+- `GET /api/station/archive-preflight`
+- `POST /api/station/clear-archive` — requires `confirm=CLEAR`; irreversible
 
 ## Hardware Control (admin)
 
@@ -83,6 +102,14 @@ Interactive map station observations, alert polygons, and isobar contours. Requi
 - `GET /api/map/nearby-stations?radius=<mi>&limit=<n>&zoom=<z>` — nearby station observations (IEM ASOS, APRS/CWOP) within radius, thinned for zoom level
 - `GET /api/map/alerts` — NWS alert polygons for the station's location
 - `GET /api/map/isobars` — pressure isobar contours computed via IDW interpolation of nearby station data
+- `GET /api/map/pressure-grid` — interpolated pressure grid and station markers for the 3D Pressure view
+
+## Public Weather Schema
+
+`GET /api/public/weather` returns a versioned JSON document containing station metadata,
+current conditions in both imperial and metric units, daily extremes, and
+`meta.api_version`. See the [Public Weather Data Schema](https://github.com/cnighswonger/kanfei/blob/main/docs/api/public-weather-schema-v1.md)
+in the application repository for the canonical response shape.
 
 ## Nowcast
 
@@ -113,6 +140,7 @@ Additional endpoints (local mode with full package only):
 
 - `GET /api/spray/schedules`
 - `POST /api/spray/schedules`
+- `PUT /api/spray/schedules/{id}`
 - `DELETE /api/spray/schedules/{id}`
 - `PUT /api/spray/schedules/{id}/status`
 - `POST /api/spray/schedules/{id}/evaluate`
@@ -157,6 +185,11 @@ Additional endpoints (local mode with full package only):
 ## Logs (admin)
 
 - `GET /api/logs?level=WARNING&limit=100` — recent log entries from the in-memory ring buffer (WARNING+ by default)
+
+## Channel Mute Status
+
+- `GET /api/mute/status` — muted sensor-reporting channels for authenticated operators;
+  anonymous callers receive an empty list
 
 ## WebSocket (`/ws/live`, public)
 

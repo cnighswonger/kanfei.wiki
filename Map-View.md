@@ -40,6 +40,22 @@ Active NWS weather alerts for the station area are drawn as color-coded polygons
 - **Isobars**: Toggle pressure contour overlay
 - **Alerts**: Toggle NWS alert polygon overlay
 
+## 3D Pressure Field
+
+When `map_enabled` is active, the sidebar also exposes the **Pressure** page. It
+renders the `/api/map/pressure-grid` result as an interactive Three.js surface:
+
+- pressure lows and ridges appear as an elevated, color-coded surface
+- station markers can be selected for local observations
+- IEM NEXRAD tiles can be draped over the surface
+- optional temperature, gradient-flow, vorticity, and convergence/divergence layers
+  can be enabled from the Layers panel
+- gradient flow can include an optional Coriolis rotation approximation
+- the view supports orbit controls, zoom, and automatic rotation
+
+This is an exploratory visualization of interpolated nearby-station data, not a
+numerical weather model or a replacement for an official forecast.
+
 ### Zoom and Coverage
 
 - Minimum zoom: level 7 (~450 mile radius)
@@ -62,6 +78,7 @@ All map endpoints are public (no authentication required) when the map is enable
 - `GET /api/map/nearby-stations` — station observations within radius
 - `GET /api/map/alerts` — NWS alert polygons
 - `GET /api/map/isobars` — pressure isobar contour data
+- `GET /api/map/pressure-grid` — gridded pressure data for the 3D Pressure page
 
 See [API Reference](API-Reference) for details.
 

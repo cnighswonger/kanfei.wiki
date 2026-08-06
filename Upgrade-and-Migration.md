@@ -22,7 +22,7 @@ If upgrading from the `davis-wx` alpha package, **do not uninstall davis-wx befo
 
 2. Install the new package:
    ```bash
-   sudo apt install ./kanfei_0.1.0.beta3_all.deb
+   sudo apt install ./kanfei_0.1.0.beta26_all.deb
    ```
 
 3. Stop the new services while you copy data:
@@ -56,10 +56,12 @@ If upgrading from the `davis-wx` alpha package, **do not uninstall davis-wx befo
 No database migration is required between beta releases. The `.deb` package is a drop-in replacement:
 
 ```bash
-sudo apt install ./kanfei_0.1.0.beta3_all.deb
+sudo apt install ./kanfei_0.1.0.beta26_all.deb
 ```
 
-After upgrading, check for new features in the release notes (e.g., enable automatic backups in Settings > Backup after upgrading to beta3).
+After upgrading, check the release notes and review the Settings page for new
+capability-dependent controls. Beta26 adds substantial Vantage-console
+calibration, location, highs/lows, and archive/rain management functionality.
 
 ## In-Place Upgrade Checklist (from source)
 

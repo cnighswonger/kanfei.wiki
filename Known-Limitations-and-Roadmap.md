@@ -6,7 +6,11 @@ This page summarizes current limitations and near-term evolution themes based on
 
 ## Multi-hardware drivers are in testing
 
-The driver abstraction layer (`StationDriver` ABC) is in place and the Davis legacy serial driver is stable. Drivers for Davis Vantage, WeatherLink Live, WeatherLink IP, Ecowitt, Ambient Weather, and WeatherFlow Tempest are implemented and awaiting hardware validation — see [Supported Hardware](Supported-Hardware) for status and issue links. Contributors with matching hardware are welcome to help test.
+The driver abstraction layer (`StationDriver` ABC) is in place. Davis legacy and
+Vantage protocol drivers are implemented, including a growing set of Vantage
+console controls. WeatherLink Live, WeatherLink IP, Ecowitt, Ambient, and
+WeatherFlow Tempest drivers are also present, but hardware validation and feature
+coverage remain uneven — see [Supported Hardware](Supported-Hardware).
 
 ## Single-node SQLite architecture
 
@@ -29,10 +33,11 @@ Core polling/dashboard paths are mature relative to some optional advanced workf
 
 ## Roadmap Signals in Repo Docs
 
-Repository docs indicate active/planned work around:
-- hardware validation and community testing for new drivers
-- network station configuration UI improvements
-- operational and documentation expansion
+Repository history indicates active work around:
+- hardware validation and capability-specific controls
+- pressure-field and radar visualization
+- data quality, archive backfill, calibration, and operational safety
+- community testing for non-legacy drivers
 
 Notable references:
 - `docs/DRIVER_ROADMAP.md` — full hardware driver roadmap with protocol details

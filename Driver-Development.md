@@ -65,6 +65,10 @@ Drivers declare supported features via the `capabilities` property. The UI and s
 | `CAP_CLOCK_SYNC` | `clock_sync` | Set the station's internal clock |
 | `CAP_RAIN_RESET` | `rain_reset` | Clear rain accumulators |
 | `CAP_HILOWS` | `hilows` | Retrieve daily/monthly/yearly hi/low records |
+| `CAP_ARCHIVE_PERIOD_RW` | `archive_period_rw` | Read/write the station archive interval |
+| `CAP_SAMPLE_PERIOD_RW` | `sample_period_rw` | Read/write the station sample interval where supported |
+| `CAP_BAROMETER_CAL` | `barometer_cal` | Read/write Vantage barometer calibration via `BAR=` |
+| `CAP_LOCATION_RW` | `location_rw` | Read/write Vantage console latitude and longitude |
 
 Drivers that don't support a feature simply omit it from the set. The UI adapts automatically -- unsupported actions are hidden rather than disabled.
 
@@ -98,8 +102,8 @@ The logger daemon instantiates drivers via `_create_driver()` in `backend/logger
 
 | Driver | Manufacturer | Protocol | Async Model | Capabilities |
 |--------|-------------|----------|-------------|--------------|
-| `LinkDriver` | Davis (legacy) | Serial | `run_in_executor` + RLock | archive_sync, calibration_rw, clock_sync, rain_reset, hilows |
-| `VantageDriver` | Davis Vantage | Serial | `run_in_executor` + RLock | archive_sync, clock_sync, rain_reset + conditional calibration_rw, hilows |
+| `LinkDriver` | Davis (legacy) | Serial | `run_in_executor` + RLock | archive_sync, calibration_rw, clock_sync, rain_reset, archive_period_rw, sample_period_rw |
+| `VantageDriver` | Davis Vantage | Serial | `run_in_executor` + RLock | archive_sync, calibration_rw, clock_sync, rain_reset, archive_period_rw, barometer_cal, location_rw; conditional hilows |
 | `WeatherLinkIPDriver` | Davis | TCP wrapper over LinkDriver | Delegates to LinkDriver | Delegates to LinkDriver |
 | `WeatherLinkLiveDriver` | Davis | HTTP/JSON | Fully async | (none) |
 | `EcowittDriver` | Ecowitt/Fine Offset | TCP binary LAN API | Fully async | (none) |

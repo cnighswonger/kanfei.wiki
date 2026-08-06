@@ -15,6 +15,8 @@ Kanfei uses a two-process backend architecture with a shared SQLite database.
 - Relays live updates to browser clients via WebSocket
 - Uses IPC client to request hardware actions from logger daemon
 - Runs background services (nowcast, APRS-IS map collector, bot supervisors)
+- Exposes driver discovery, signal-quality diagnostics, station calibration, location,
+  highs/lows, and destructive-operation preflight APIs where supported
 
 ## Data Flow
 
@@ -57,12 +59,15 @@ Key tables include:
 ## Frontend Architecture
 
 - React + TypeScript + Vite SPA
-- Route-based pages (`Dashboard`, `History`, `Forecast`, `Astronomy`, `Map`, `Settings`, `About`, `Login`)
-- `Nowcast`, `Spray`, and `Map` pages are feature-flag controlled
+- Route-based pages (`Dashboard`, `History`, `Forecast`, `Astronomy`, `Map`, `Pressure`, `Nowcast`, `Spray`, `Settings`, `About`, `Login`)
+- `Nowcast`, `Spray`, `Map`, and `Pressure` pages are feature-flag controlled; Pressure
+  is available when the Map feature is enabled
 - Setup wizard is shown until `setup_complete` is true (includes admin account creation)
 - `AuthContext` manages session state; 401 responses redirect to Login
 - Weather data pages are public; Settings and admin actions require login
 - Weather data context consumes REST + WebSocket updates
+- Dashboard layouts are persisted as a versioned 12-column drag/resize grid, and
+  Settings exposes driver-capability-dependent controls
 
 ## Security
 

@@ -99,7 +99,7 @@ Recommendations:
 
 Sensitive values include:
 - Bot tokens (`bot_telegram_token`, `bot_discord_token`)
-- API keys (`anthropic_admin_api_key`, `nowcast_remote_api_key`, WU keys)
+- API keys (`anthropic_admin_api_key`, `nowcast_api_key`, fallback-provider keys, WU keys)
 - Station identifiers and callsigns (context-dependent)
 
 Handling guidance:
@@ -114,7 +114,7 @@ Kanfei uses a two-tier API model:
 
 | Tier | Auth | Examples |
 |------|------|----------|
-| **Public** | None | `/api/current`, `/api/history`, `/api/forecast`, `/api/astronomy`, `/api/nowcast` (GET), `/api/metar`, `/api/aprs`, `/api/public/weather`, `/api/station` (GET), `/api/setup/status`, `/ws/live` |
+| **Public** | None | `/api/current`, `/api/history`, `/api/forecast`, `/api/astronomy`, `/api/nowcast` (GET), `/api/metar`, `/api/aprs`, `/api/public/weather`, `/api/station` (GET), `/api/station/drivers`, `/api/setup/status`, `/api/config/flags`, `/api/map/*`, `/ws/live` |
 | **Admin** | Required | `/api/config`, `/api/backup/*`, `/api/db-admin/*`, `/api/setup/probe`, `/api/setup/complete`, `/api/setup/reconnect`, `/api/telegram/*`, `/api/discord/*`, `/api/station/sync-time`, `/api/logs/*`, `/api/auth/*` (except login/setup-admin) |
 
 ### Session authentication (primary)

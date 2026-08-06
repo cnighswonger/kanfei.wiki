@@ -16,7 +16,7 @@ Runs the nowcast engine on your Kanfei host. Requires the `kanfei-nowcast` add-o
 
 ### Remote Mode (`nowcast_mode: "remote"`)
 
-Connects to the Kanfei Nowcast SaaS service. Set `nowcast_remote_url` to the service endpoint and `nowcast_remote_api_key` to your API key.
+Connects to the Kanfei Nowcast service. Set `nowcast_remote_url` to the service endpoint and `nowcast_api_key` to your API key.
 
 - Nowcast results fetched from the hosted service
 - Manual generation triggers forwarded to the service
@@ -84,7 +84,7 @@ Main nowcast controls in `station_config`:
 - `nowcast_disclaimer_accepted`
 - `nowcast_mode` (`local`/`remote`)
 - `nowcast_remote_url`
-- `nowcast_remote_api_key` (API key for remote service authentication)
+- `nowcast_api_key` (API key for remote service authentication)
 - `nowcast_model`
 - `nowcast_interval`
 - `nowcast_horizon`

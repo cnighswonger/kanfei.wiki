@@ -49,8 +49,8 @@ Edit `Environment=` values in the unit file for your hardware/location before en
 Download the latest `.deb` from the [releases page](https://github.com/cnighswonger/kanfei/releases):
 
 ```bash
-wget https://github.com/cnighswonger/kanfei/releases/download/v0.1.0-beta3/kanfei_0.1.0.beta3_all.deb
-sudo apt install ./kanfei_0.1.0.beta3_all.deb
+wget https://github.com/cnighswonger/kanfei/releases/download/v0.1.0-beta26/kanfei_0.1.0.beta26_all.deb
+sudo apt install ./kanfei_0.1.0.beta26_all.deb
 ```
 
 The installer creates a Python virtual environment, installs all dependencies, and starts the services. The setup wizard guides you through hardware detection on first launch.

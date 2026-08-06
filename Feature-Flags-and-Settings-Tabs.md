@@ -15,6 +15,7 @@ Frontend mapping is implemented in `frontend/src/context/FeatureFlagsContext.tsx
 
 Behavior:
 - sidebar/routes for Nowcast, Spray, and Map are conditionally shown
+- the Pressure page is also gated by `map_enabled`
 - routes redirect when disabled
 - Settings changes can refresh flags without full app restart
 
@@ -29,6 +30,7 @@ Before normal app routes are shown, frontend checks `GET /api/setup/status`.
 
 The Settings page is a broad operational surface including:
 - station connection settings (serial or network, depending on hardware type)
+- driver catalog, signal quality, and driver-specific station controls
 - unit display preferences
 - hardware operations (capability-dependent — varies by station type)
 - alert threshold configuration
@@ -39,6 +41,7 @@ The Settings page is a broad operational surface including:
 - messaging bots (Telegram, Discord) — in dedicated **Bots** tab
 - usage/cost monitoring
 - DB admin operations
+- per-channel sensor-reporting mutes with an operator reminder
 - account management (password change, API key generation/revocation)
 
 ## Key Config Buckets
@@ -46,10 +49,13 @@ The Settings page is a broad operational surface including:
 ### Station and Core
 
 - `station_driver_type` — hardware driver type
+- `station_connection_type` — serial, network, UDP, or HTTP push
 - `serial_port`, `baud_rate` — serial connection (serial drivers only)
 - `poll_interval`
 - `latitude`, `longitude`, `elevation`
 - `setup_complete`, `station_timezone`
+- driver-specific connection keys such as `weatherlink_ip`, `weatherlink_port`,
+  `ecowitt_ip`, `tempest_hub_sn`, and `ambient_listen_port`
 
 ### Display/Units
 
@@ -87,6 +93,12 @@ The Settings page is a broad operational surface including:
 - `nowcast_remote_url` — URL of remote nowcast service (remote mode)
 - other nowcast keys (`nowcast_*` family)
 - `spray_enabled`, `spray_ai_enabled`
+
+### Channel Mutes
+
+The Settings page can mute individual sensor channels from outbound uploads and
+notifications. Local dashboard data and stored readings continue normally. The
+available keys are listed in [Configuration Reference](Configuration-Reference#channel-mutes).
 
 ### Usage/Budget
 

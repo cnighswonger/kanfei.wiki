@@ -9,11 +9,13 @@ It combines a logger daemon, a FastAPI web app, and a React dashboard with live 
 - Stores readings in SQLite
 - Serves a modern browser dashboard with live WebSocket updates
 - Provides history charts, astronomy, forecast, alerts, and station controls
+- Provides a 2D station map and an optional interactive 3D pressure-field view with radar overlays
+- Exposes a versioned public weather-data schema for integrations
 - Supports optional AI nowcast and spray advisory workflows
 
 ## Project Status
 
-- Version line: `0.1.0-beta`
+- Current release: `0.1.0~beta26`
 - License: GPL-3.0
 - Designed for self-hosted Linux deployments, but development tooling is cross-platform
 
@@ -21,6 +23,7 @@ It combines a logger daemon, a FastAPI web app, and a React dashboard with live 
 
 - [Screenshots](Screenshots)
 - [Map View](Map-View)
+- [3D Pressure Field](Pressure-Field)
 - [Getting Started](Getting-Started)
 - [Supported Hardware](Supported-Hardware)
 - [Installation and Deployment](Installation-and-Deployment)
